@@ -1,0 +1,25 @@
+Quiero que generes un archivo docker-compose.yml para un entorno mínimo viable (EMV) de desarrollo Java con Spring Boot y MySQL. Debe incluir:
+
+1. Un servicio "app" basado en openjdk:17 que:
+   - Monte el código local en /app
+   - Exponga el puerto 8080
+   - Use un comando que ejecute "mvn spring-boot:run" si existe un pom.xml
+   - Dependa del servicio "db"
+
+2. Un servicio "db" con MySQL 8 que:
+   - Exponga el puerto 3306
+   - Use las variables de entorno:
+       MYSQL_ROOT_PASSWORD=rootpassword
+       MYSQL_DATABASE=emv_db
+       MYSQL_USER=devuser
+       MYSQL_PASSWORD=devpassword
+   - Tenga un volumen persistente
+
+3. Un servicio "phpmyadmin" que:
+   - Exponga el puerto 8081
+   - Se conecte al servicio "db"
+   - Use la variable PMA_HOST=db
+
+4. Añade volúmenes y redes necesarias.
+
+Devuélveme el archivo completo y válido.

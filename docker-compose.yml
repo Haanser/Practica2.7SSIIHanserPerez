@@ -1,0 +1,41 @@
+version: '3.9' 
+services: 
+  app: 
+    image: eclipse-temurin:17
+    container_name: emv-java-app 
+    working_dir: /app 
+    volumes: 
+      - ./app:/app 
+    ports: 
+      - "8080:8080" 
+    command: ["bash", "-c", "chmod +x mvnw || true && ./mvnw spring-boot:run"] 
+    depends_on: 
+      - db 
+
+  db: 
+    image: mysql:8.0 
+    container_name: emv-mysql 
+    restart: always 
+    environment: 
+      MYSQL_ROOT_PASSWORD: rootpassword 
+      MYSQL_DATABASE: emv_db 
+      MYSQL_USER: devuser
+      MYSQL_PASSWORD: devpassword 
+    ports: 
+      - "3306:3306" 
+    volumes: 
+      - mysql_data:/var/lib/mysql 
+
+  phpmyadmin: 
+    image: phpmyadmin/phpmyadmin 
+    container_name: emv-phpmyadmin 
+    restart: always 
+    ports:
+      - "8081:80" 
+    environment: 
+      PMA_HOST: db 
+    depends_on: 
+      - db 
+
+volumes: 
+  mysql_data:
